@@ -46,7 +46,7 @@ export type PremixSeed = {
 };
 
 const STORAGE = "Store in a cool, dry place and keep in an airtight container.";
-const SERVES = "Serves 3–4";
+const SERVES = "Serves 6–7"; // owner, 2026-12-02 (Moong Dal Halwa and Rawa Idli differ)
 const INGREDIENTS_PENDING =
   "Full ingredient list coming soon. Please check the back of the pack.";
 const METHOD_PENDING =
@@ -87,7 +87,7 @@ Mix it with water, pressure-cook it with the vegetables you have, and finish wit
     servings: SERVES,
     yieldNote: "4 tbsp (50 g) makes one pot, so a 100 g pack makes two",
     cookTimeMinutes: 15,
-    shelfLifeMonths: 6,
+    shelfLifeMonths: 4, // owner, 2026-12-02: 4 months for all premixes
     allergens: "Contains mustard (mustard seed) and coconut. Made in a kitchen that also handles tree nuts, peanuts, milk, sesame and wheat.", // RasoiVita back label, 2026-11-16
     priceINR: 329, // ₹300–400 range set by owner, 2026-11-04
     isBestseller: true,
@@ -116,10 +116,10 @@ Roast it in a little ghee, add milk or water, and a rich, festive halwa is ready
     spiceLevel: null, // a sweet: no spice level
     noOnionGarlic: false,
     netWeight: "150g",
-    servings: SERVES,
+    servings: "Serves 3–4",
     yieldNote: "1 pack (150 g) with 375 ml milk or water",
     cookTimeMinutes: 15,
-    shelfLifeMonths: 4, // label: best before 4 months
+    shelfLifeMonths: 4, // owner, 2026-12-02: 4 months for all premixes
     allergens: "Contains milk (ghee, milk powder) and tree nuts (chopped nuts). Made in a kitchen that also handles tree nuts, peanuts, milk, sesame and wheat.", // RasoiVita back label, 2026-11-16
     priceINR: 399, // ₹300–400 range set by owner, 2026-11-04
     isFeatured: true,
@@ -146,10 +146,10 @@ Whisk it with water and curd, rest the batter for five minutes and steam. Serve 
     spiceLevel: "MILD", // TODO: placeholder
     noOnionGarlic: true,
     netWeight: "220g",
-    servings: SERVES,
-    yieldNote: "1 pack (220 g) makes about 10 idlis",
+    servings: "12–14 medium idlis",
+    yieldNote: "1 pack (220 g) makes 12 to 14 medium idlis",
     cookTimeMinutes: 15,
-    shelfLifeMonths: 6,
+    shelfLifeMonths: 4, // owner, 2026-12-02: 4 months for all premixes
     allergens: "Contains wheat (semolina), tree nuts (cashew), peanut (groundnut oil) and mustard. Made in a kitchen that also handles tree nuts, peanuts, milk, sesame and wheat.", // RasoiVita back label, 2026-11-16
     priceINR: 359, // ₹300–400 range set by owner, 2026-11-04
     isBestseller: true,
@@ -182,7 +182,7 @@ Also available in a No Onion No Garlic version.`,
     servings: SERVES,
     yieldNote: "4 tbsp (50 g) makes one batch, so a 100 g pack makes two",
     cookTimeMinutes: 10,
-    shelfLifeMonths: 6, // from back label, 2026-11-13
+    shelfLifeMonths: 4, // owner, 2026-12-02: 4 months for all premixes
     allergens: "Contains tree nuts (cashew), milk, sesame and peanut (groundnut oil). Made in a kitchen that also handles tree nuts, peanuts, milk, sesame and wheat.", // from back label, 2026-11-13
     priceINR: 349, // ₹300–400 range set by owner, 2026-11-04
     isBestseller: true,
@@ -207,7 +207,7 @@ Also available in a No Onion No Garlic version.`,
     servings: SERVES,
     yieldNote: null,
     cookTimeMinutes: null,
-    shelfLifeMonths: 6, // TODO: confirm
+    shelfLifeMonths: 4, // owner, 2026-12-02: 4 months for all premixes
     allergens: "May contain milk and tree nuts.", // TODO: placeholder
     priceINR: 349, // ₹300–400 range set by owner, 2026-11-04
   },
@@ -238,7 +238,7 @@ Also available in a No Onion No Garlic version.`,
     servings: SERVES,
     yieldNote: "4 tbsp (50 g) cooks 250 g boiled chhole, so a 100 g pack makes two batches",
     cookTimeMinutes: 10,
-    shelfLifeMonths: 6, // from back label, 2026-11-13
+    shelfLifeMonths: 4, // owner, 2026-12-02: 4 months for all premixes
     allergens: "Contains tree nuts (cashew) and peanut (groundnut oil). May contain wheat (gluten): the hing (asafoetida) we use is usually blended with wheat flour. Made in a kitchen that also handles tree nuts, peanuts, milk, sesame and wheat.", // from back label, 2026-11-13
     priceINR: 339, // ₹300–400 range set by owner, 2026-11-04
     isFeatured: true,
@@ -263,7 +263,7 @@ Also available in a No Onion No Garlic version.`,
     servings: SERVES,
     yieldNote: null,
     cookTimeMinutes: null,
-    shelfLifeMonths: 6, // TODO: confirm
+    shelfLifeMonths: 4, // owner, 2026-12-02: 4 months for all premixes
     allergens: "May contain traces of nuts.", // TODO: placeholder
     priceINR: 339, // ₹300–400 range set by owner, 2026-11-04
   },
@@ -292,7 +292,7 @@ Use it for methi matar malai, malai kofta, kaju curry or navratan korma.`,
     servings: SERVES,
     yieldNote: "1 pack (100 g) with 600 ml milk",
     cookTimeMinutes: 10,
-    shelfLifeMonths: 6, // from back label, 2026-11-13
+    shelfLifeMonths: 4, // owner, 2026-12-02: 4 months for all premixes
     allergens: "Contains tree nuts (cashew) and milk. Made in a kitchen that also handles tree nuts, peanuts, milk, sesame and wheat.", // from back label, 2026-11-13
     priceINR: 369, // ₹300–400 range set by owner, 2026-11-04
   },
@@ -319,7 +319,7 @@ Use it for methi matar malai, malai kofta, kaju curry or navratan korma.`,
     servings: SERVES,
     yieldNote: "1 pack (100 g) with 400 ml water",
     cookTimeMinutes: 10,
-    shelfLifeMonths: 6, // from back label, 2026-11-13
+    shelfLifeMonths: 4, // owner, 2026-12-02: 4 months for all premixes
     allergens: "Contains tree nuts (cashew), milk and peanut (groundnut oil). Made in a kitchen that also handles tree nuts, peanuts, milk, sesame and wheat.", // from back label, 2026-11-13
     priceINR: 319, // ₹300–400 range set by owner, 2026-11-04
   },
@@ -343,7 +343,7 @@ Use it for methi matar malai, malai kofta, kaju curry or navratan korma.`,
     servings: SERVES,
     yieldNote: null,
     cookTimeMinutes: null,
-    shelfLifeMonths: 6, // TODO: confirm
+    shelfLifeMonths: 4, // owner, 2026-12-02: 4 months for all premixes
     allergens: "May contain traces of nuts.", // TODO: placeholder
     priceINR: 379, // ₹300–400 range set by owner, 2026-11-04
   },
@@ -367,7 +367,7 @@ Use it for methi matar malai, malai kofta, kaju curry or navratan korma.`,
     servings: SERVES,
     yieldNote: null,
     cookTimeMinutes: null,
-    shelfLifeMonths: 6, // TODO: confirm
+    shelfLifeMonths: 4, // owner, 2026-12-02: 4 months for all premixes
     allergens: "Contains coconut. May contain peanuts.", // TODO: placeholder
     priceINR: 309, // ₹300–400 range set by owner, 2026-11-04
   },

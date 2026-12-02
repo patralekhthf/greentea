@@ -66,6 +66,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
     product.cookTimeMinutes ? { icon: "⏱", label: "Cook time", value: `${product.cookTimeMinutes} min` } : null,
     product.servings        ? { icon: "🍽", label: "Serves",    value: product.servings } : null,
     spice                   ? { icon: "🌶️", label: "Spice",     value: spice.label } : null,
+    product.shelfLifeMonths ? { icon: "📦", label: "Shelf life", value: `${product.shelfLifeMonths} months` } : null,
   ].filter((f): f is { icon: string; label: string; value: string } => f !== null);
 
   // Related products — same dish type (or any premix), exclude current
@@ -89,6 +90,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       ...(product.cookTimeMinutes ? [{ "@type": "PropertyValue", name: "Cook time", value: `${product.cookTimeMinutes} minutes` }] : []),
       ...(product.servings ? [{ "@type": "PropertyValue", name: "Servings", value: product.servings }] : []),
       ...(spice ? [{ "@type": "PropertyValue", name: "Spice level", value: spice.label }] : []),
+      ...(product.shelfLifeMonths ? [{ "@type": "PropertyValue", name: "Shelf life", value: `${product.shelfLifeMonths} months` }] : []),
       { "@type": "PropertyValue", name: "Diet", value: product.isVeg ? "Vegetarian" : "Non-vegetarian" },
       ...(product.noOnionGarlic ? [{ "@type": "PropertyValue", name: "No onion no garlic", value: "Yes" }] : []),
     ],

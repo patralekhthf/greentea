@@ -133,7 +133,7 @@ export default async function AboutPage() {
             {[
               { value: String(total), label: "premixes and counting" },
               { value: String(nog), label: "No Onion No Garlic options" },
-              { value: "3–4", label: "servings from every pack" },
+              { value: "6–7", label: "servings from most packs" },
               { value: "100%", label: "vegetarian range" },
             ].map((s) => (
               <div key={s.label}>

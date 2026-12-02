@@ -29,13 +29,13 @@ export const PRICING_PARAMS: {
   default: number;
 }[] = [
   { key: "gstRate",                  label: "GST on product",                                   kind: "percent",    default: 0.05, help: "5% or 18% depending on your HSN code; confirm with your CA." },
-  { key: "mrpMultiplier",            label: "MRP = Making Cost × this",                         kind: "multiplier", default: 1,    help: "Food FMCG norm: making cost about 25-30% of MRP (3.3x to 4x). Rounded up to end in 9." },
-  { key: "websiteDiscount",          label: "Website discount off MRP",                         kind: "percent",    default: 0.1,  help: "Keep at 0%; promote with coupons and bundles instead." },
-  { key: "amazonDiscount",           label: "Amazon discount off MRP",                          kind: "percent",    default: 0,    help: "Keep equal to website (price parity)." },
-  { key: "retailerMargin",           label: "Retailer margin, % of MRP",                        kind: "percent",    default: 0.25, help: "New brand norm 18-25%." },
-  { key: "distributorMargin",        label: "Distributor margin, % of retailer price",          kind: "percent",    default: 0.1,  help: "FMCG norm 5-12%." },
-  { key: "tradeSchemes",             label: "Trade schemes and returns, % of distributor price", kind: "percent",   default: 0.05, help: "Free goods, damages, expiry returns." },
-  { key: "amazonFeesPerPack",        label: "Amazon fees per pack (₹, incl. GST on fees)",      kind: "inr",        default: 60,   help: "Closing fee + weight handling. Referral fee is 0% under ₹1,000." },
+  { key: "mrpMultiplier",            label: "MRP = Making Cost × this",                         kind: "multiplier", default: 3,    help: "MRP is this many times Making Cost, rounded to the nearest rupee." },
+  { key: "websiteDiscount",          label: "Website discount off MRP",                         kind: "percent",    default: 0.05, help: "Change for each promotion. Maximum 20%." },
+  { key: "amazonDiscount",           label: "Amazon discount off MRP",                          kind: "percent",    default: 0,    help: "Change for each promotion. Maximum 20%." },
+  { key: "retailerMargin",           label: "Retailer discount off MRP",                        kind: "percent",    default: 0.25, help: "Retailer buys at MRP minus this." },
+  { key: "distributorMargin",        label: "Distributor discount off MRP",                     kind: "percent",    default: 0.35, help: "Distributor buys at MRP minus this, sells to retailers at the retailer price." },
+  { key: "tradeSchemes",             label: "Trade schemes and returns, % of trade price",      kind: "percent",    default: 0.05, help: "Free goods, damages, expiry returns on retailer and distributor sales." },
+  { key: "amazonFeesPerPack",        label: "Amazon fees per order (₹, incl. GST on fees)",     kind: "inr",        default: 60,   help: "Closing fee + weight handling, charged once per order. Referral fee is 0% under ₹1,000." },
   { key: "websiteFulfilmentPerPack", label: "Website delivery + packing cost per pack (₹)",     kind: "inr",        default: 10,   help: "Courier + box, after the delivery fee the customer pays." },
   { key: "marketingRate",            label: "Online marketing / ads, % of selling price",       kind: "percent",    default: 0.1,  help: "Applied to website and Amazon sales." },
 ];
@@ -62,11 +62,6 @@ export function excelRound(x: number): number {
   return x < 0 ? -r : r;
 }
 
-/** Excel CEILING(x, step) for positive x, tolerant of float noise. */
-function excelCeiling(x: number, step: number): number {
-  return Math.ceil(Math.round((x / step) * 1e9) / 1e9) * step;
-}
-
 export type ChannelPrices = {
   mrp: number;
   website: number;
@@ -78,14 +73,18 @@ export type ChannelPrices = {
   profitAmazon: number;
 };
 
-/** One product row of the sheet (columns D to K). Null when no making cost is entered. */
+/**
+ * One product row of the owner's sheet ("Claude outputs/RasoiVita_Channel_Pricing.xlsx").
+ * Keep in step with its formulas: MRP = ROUND(cost × multiplier); every channel price =
+ * ROUND(MRP × (1 − its discount)). Null when no making cost is entered.
+ */
 export function computePrices(makingCost: number | null, c: PricingConfig): ChannelPrices | null {
   if (makingCost === null || !Number.isFinite(makingCost) || makingCost <= 0) return null;
-  const mrp = excelCeiling(makingCost * c.mrpMultiplier + 1, 10) - 1;                  // D
+  const mrp = excelRound(makingCost * c.mrpMultiplier);                                // D
   const website = excelRound(mrp * (1 - c.websiteDiscount));                           // E
   const amazon = excelRound(mrp * (1 - c.amazonDiscount));                             // F
   const retailer = excelRound(mrp * (1 - c.retailerMargin));                           // G
-  const distributor = excelRound(retailer * (1 - c.distributorMargin));                // H
+  const distributor = excelRound(mrp * (1 - c.distributorMargin));                     // K
   const net = (price: number) => price / (1 + c.gstRate);
   return {
     mrp,

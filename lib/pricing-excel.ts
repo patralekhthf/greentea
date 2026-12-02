@@ -68,11 +68,11 @@ export async function buildPricingWorkbook(config: PricingConfig, rows: PricingR
     cost.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFF2CC" } };
     cost.numFmt = INR;
     const blank = `C${r}=""`;
-    ws.getCell(r, 4).value = f(`IF(${blank},"",CEILING(C${r}*${m}+1,10)-1)`, p?.mrp);
+    ws.getCell(r, 4).value = f(`IF(${blank},"",ROUND(C${r}*${m},0))`, p?.mrp);
     ws.getCell(r, 5).value = f(`IF(D${r}="","",ROUND(D${r}*(1-${wd}),0))`, p?.website);
     ws.getCell(r, 6).value = f(`IF(D${r}="","",ROUND(D${r}*(1-${ad}),0))`, p?.amazon);
     ws.getCell(r, 7).value = f(`IF(D${r}="","",ROUND(D${r}*(1-${rm}),0))`, p?.retailer);
-    ws.getCell(r, 8).value = f(`IF(D${r}="","",ROUND(G${r}*(1-${dm}),0))`, p?.distributor);
+    ws.getCell(r, 8).value = f(`IF(D${r}="","",ROUND(D${r}*(1-${dm}),0))`, p?.distributor);
     ws.getCell(r, 9).value = f(`IF(D${r}="","",ROUND(H${r}/(1+${g})*(1-${ts})-C${r},0))`, p?.profitDistributor);
     ws.getCell(r, 10).value = f(`IF(D${r}="","",ROUND(E${r}/(1+${g})*(1-${mk})-${wf}-C${r},0))`, p?.profitWebsite);
     ws.getCell(r, 11).value = f(`IF(D${r}="","",ROUND(F${r}/(1+${g})*(1-${mk})-${af}-C${r},0))`, p?.profitAmazon);
